@@ -21,6 +21,10 @@ A post is a directory: `posts/<category>/<slug>/index.md`, with its images besid
 
 `BLOG_SITE` sets the site URL (default `https://blog.cryptorust.uk/`).
 
+`dependencies` are exactly what building and deploying need; linting, tests and font cutting are
+`devDependencies`. Deploys install with `bun install --frozen-lockfile --production` (about 510 MB
+instead of 770 MB, most of the rest being wrangler's bundled workerd).
+
 ## Fonts
 
 Headlines use Allo and MiSans cut from the system fonts installed by the NixOS font config
