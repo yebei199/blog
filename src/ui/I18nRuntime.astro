@@ -1,0 +1,45 @@
+---
+import { defaultLang, dict, languages } from '../i18n/dict';
+---
+
+<!-- Sync at the end of <body>, so a reader who picked another language sees it on first paint. -->
+<script
+  is:inline
+  define:vars={{ dict, languages, defaultLang }}
+>
+const swap = (lang) => {
+  const words = dict[lang] ?? dict[defaultLang];
+  document.documentElement.lang =
+    languages[lang]?.htmlLang ??
+    languages[defaultLang].htmlLang;
+  document.documentElement.dataset.lang = lang;
+  for (const el of document.querySelectorAll('[data-i18n]'))
+    el.textContent = words[el.dataset.i18n];
+  for (const el of document.querySelectorAll(
+    '[data-i18n-label]',
+  ))
+    el.setAttribute(
+      'aria-label',
+      words[el.dataset.i18nLabel],
+    );
+  for (const el of document.querySelectorAll(
+    '[data-i18n-placeholder]',
+  ))
+    el.setAttribute(
+      'placeholder',
+      words[el.dataset.i18nPlaceholder],
+    );
+};
+window.blogI18n = {
+  words: (lang = document.documentElement.dataset.lang) =>
+    dict[lang] ?? dict[defaultLang],
+  set(lang) {
+    localStorage.setItem('lang', lang);
+    swap(lang);
+    dispatchEvent(
+      new CustomEvent('langchange', { detail: lang }),
+    );
+  },
+};
+swap(localStorage.getItem('lang') ?? defaultLang);
+</script>

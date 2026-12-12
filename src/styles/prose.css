@@ -1,0 +1,162 @@
+@reference "./global.css";
+
+/* Long-form Chinese reading: about 35 characters a line, generous leading,
+   paragraph spacing instead of indents. */
+.prose-cn {
+  font-size: 1rem;
+  line-height: 1.95;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+  text-align: justify;
+  text-wrap: pretty;
+
+  & > * + * {
+    margin-top: 1.15em;
+  }
+
+  & h2,
+  & h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 1.4;
+    text-align: left;
+    scroll-margin-top: 2rem;
+  }
+  & h2 {
+    margin-top: 2.6em;
+    font-size: 1.32rem;
+  }
+  & h3 {
+    margin-top: 2em;
+    font-size: 1.08rem;
+    font-weight: 700;
+  }
+  & h2 + *,
+  & h3 + * {
+    margin-top: 0.7em;
+  }
+  & hr {
+    margin: 2.4em auto;
+    width: 4rem;
+    border-color: var(--rule);
+  }
+
+  & strong {
+    font-weight: 700;
+  }
+  & a {
+    text-decoration: underline;
+    text-decoration-color: var(--ink-faint);
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+    &:hover {
+      text-decoration-color: var(--ink);
+    }
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.4em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & li + li {
+    margin-top: 0.35em;
+  }
+  & li::marker {
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  & blockquote {
+    padding-left: 1.1em;
+    border-left: 2px solid var(--rule);
+    color: var(--ink-soft);
+  }
+
+  /* Code: its own face, on a quiet well; dual Shiki themes switch with the page. */
+  & :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    background: var(--well);
+  }
+  & pre {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    background: var(--well);
+    overflow-x: auto;
+    text-align: left;
+    & span {
+      color: var(--shiki-light);
+    }
+  }
+  :root[data-theme="dark"] & pre span {
+    color: var(--shiki-dark);
+  }
+
+  /* Tables carry numbers: aligned figures, rules only where rows separate. */
+  & table {
+    width: 100%;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    display: block;
+    overflow-x: auto;
+    text-align: left;
+  }
+  & th {
+    font-family: var(--font-display);
+    font-weight: 700;
+    border-bottom: 1px solid var(--ink);
+  }
+  & th,
+  & td {
+    padding: 0.45em 0.9em 0.45em 0;
+    vertical-align: top;
+  }
+  & td {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  & .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.3em 0;
+  }
+  & img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* The lede: every post opens with its conclusion, so the reader's pen marks it. */
+  &.with-lede > p:first-child {
+    position: relative;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    &::before {
+      content: "";
+      position: absolute;
+      left: -0.95rem;
+      top: 0.35em;
+      bottom: 0.35em;
+      width: 0.4rem;
+      @media (min-width: 768px) {
+        left: -1.6rem;
+        width: 0.55rem;
+      }
+      background: var(--zhu);
+      mask: var(--lede-mark) center / 100% 100% no-repeat;
+    }
+  }
+}

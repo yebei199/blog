@@ -1,0 +1,20 @@
+# The old site paginated its post list; the new one lists every post on the home page.
+/2/ / 301
+/3/ / 301
+/4/ / 301
+/5/ / 301
+/6/ / 301
+/7/ / 301
+/8/ / 301
+/9/ / 301
+/10/ / 301
+/11/ / 301
+/12/ / 301
+/13/ / 301
+/14/ / 301
+# Demo posts that shipped with the old Fuwari theme, removed in the rewrite.
+/posts/markdown/ / 301
+/posts/markdown-extended/ / 301
+/posts/expressive-code/ / 301
+/posts/video/ / 301
+/posts/guide/index/ / 301

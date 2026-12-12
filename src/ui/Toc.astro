@@ -1,0 +1,33 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+const items = Astro.props.headings.filter(
+  (h) => h.depth === 2 || h.depth === 3,
+);
+---
+
+{items.length > 1 && (
+  <nav
+    aria-label='本文脉络'
+    class='text-[0.8rem] leading-relaxed'
+  >
+    <p class='mb-3 font-hand text-[0.95rem] text-zhu'>
+      本文脉络
+    </p>
+    <ol class='space-y-2 border-l border-rule'>
+      {items.map((h) => (
+        <li class:list={[h.depth === 3 ? 'pl-7' : 'pl-4']}>
+          <a
+            href={`#${h.slug}`}
+            class='font-display text-ink-soft hover:text-ink'
+          >
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

@@ -1,0 +1,57 @@
+---
+import { site } from '../site';
+import LanguageSelect from './LanguageSelect.astro';
+import SearchDialog from './SearchDialog';
+import T from './T.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const nav = [
+  {
+    href: '/',
+    key: 'nav.posts',
+    current: path === '/' || path.startsWith('/posts/'),
+  },
+  {
+    href: '/archive/',
+    key: 'nav.archive',
+    current: /^\/(archive|categories|tags)\//.test(path),
+  },
+  {
+    href: '/about/',
+    key: 'nav.about',
+    current: path.startsWith('/about/'),
+  },
+] as const;
+---
+
+<header
+  class="mx-auto flex max-w-[68rem] flex-wrap items-baseline gap-x-8 gap-y-3 px-6 pt-7 pb-6"
+  data-pagefind-ignore
+>
+  <a
+    href="/"
+    class="font-display text-[1.05rem] font-black tracking-wide text-ink"
+    >{site.title}</a
+  >
+  <nav
+    class="flex gap-6 font-display text-[0.85rem] font-bold text-ink-soft"
+  >
+    {nav.map((n) => (
+      <a
+        href={n.href}
+        aria-current={n.current ? 'page' : undefined}
+        class='hover:text-ink aria-[current=page]:text-ink'
+      >
+        <T k={n.key} />
+      </a>
+    ))}
+  </nav>
+  <div
+    class="ml-auto flex items-baseline gap-5 font-mono text-[0.75rem] text-ink-faint"
+  >
+    <SearchDialog client:idle />
+    <LanguageSelect />
+    <ThemeToggle />
+  </div>
+</header>

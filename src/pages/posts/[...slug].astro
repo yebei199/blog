@@ -1,0 +1,94 @@
+---
+import 'katex/dist/katex.min.css';
+import '../../styles/prose.css';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { penMarkMask } from '../../lib/mark-url';
+import {
+  getPosts,
+  type Post,
+  tagUrl,
+} from '../../lib/posts';
+import NeighborLink from '../../ui/NeighborLink.astro';
+import PostMeta from '../../ui/PostMeta.astro';
+import Toc from '../../ui/Toc.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newer: posts[i - 1],
+      older: posts[i + 1],
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props as {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+};
+const { Content, headings } = await render(post);
+const ledeMark = penMarkMask('sideline', post.id, 300, 7);
+---
+
+<Base
+  title={post.data.title}
+  description={post.data.description}
+>
+  <main
+    class="mx-auto max-w-[68rem] px-6 lg:grid lg:grid-cols-[1fr_13rem] lg:gap-x-16"
+  >
+    <article
+      class="max-w-[35rem] lg:ml-[4.4rem]"
+      style={`--lede-mark:${ledeMark}`}
+      data-pagefind-body
+    >
+      <header class="border-t border-ink pt-10 pb-8">
+        <PostMeta post={post} />
+        <h1
+          class="mt-3 font-display text-[2rem] leading-[1.3] font-black text-ink md:text-[2.35rem]"
+        >
+          {post.data.title}
+        </h1>
+      </header>
+      <div class="prose-cn with-lede">
+        <Content />
+      </div>
+      <footer class="mt-14 border-t border-rule pt-5">
+        {post.data.tags.length > 0 && (
+          <ul
+            class='flex flex-wrap gap-x-4 gap-y-1 font-display text-[0.78rem] font-bold text-ink-faint'
+            data-pagefind-ignore
+          >
+            {post.data.tags.map((t) => (
+              <li>
+                <a href={tagUrl(t)} class='hover:text-ink'>
+                  #{t}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <nav
+          class="mt-8 grid gap-6 sm:grid-cols-2"
+          data-pagefind-ignore
+        >
+          {older && (
+            <NeighborLink direction='older' post={older} />
+          )}
+          {newer && (
+            <NeighborLink direction='newer' post={newer} />
+          )}
+        </nav>
+      </footer>
+    </article>
+    <aside class="hidden lg:block">
+      <div class="sticky top-8 pt-10">
+        <Toc headings={headings} />
+      </div>
+    </aside>
+  </main>
+</Base>

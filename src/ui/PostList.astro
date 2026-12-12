@@ -1,0 +1,27 @@
+---
+import type { Post } from '../lib/posts';
+import PostRow from './PostRow.astro';
+
+interface Props {
+  posts: Post[];
+  /** Show each post's category; off on a category's own page, where it would repeat. */
+  showCategory?: boolean;
+}
+const { posts, showCategory = true } = Astro.props;
+const byYear = Map.groupBy(posts, (p) =>
+  p.data.published.getFullYear(),
+);
+---
+
+{[...byYear].map(([year, yearPosts]) => (
+  <section class='border-t border-rule pt-6 md:grid md:grid-cols-[3.4rem_1fr] md:gap-x-5'>
+    <h2 class='font-mono text-[0.8rem] tabular-nums text-ink-faint md:pt-5'>
+      {year}
+    </h2>
+    <ol class='divide-y divide-rule'>
+      {yearPosts.map((post) => (
+        <PostRow post={post} showCategory={showCategory} />
+      ))}
+    </ol>
+  </section>
+))}

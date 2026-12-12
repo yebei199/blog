@@ -1,0 +1,25 @@
+---
+import { languages } from '../i18n/dict';
+---
+
+<select
+  data-language-select
+  data-i18n-label="lang.label"
+  aria-label="界面语言"
+  class="cursor-pointer appearance-none [field-sizing:content] bg-transparent hover:text-ink"
+>
+  {Object.entries(languages).map(([code, { label }]) => (
+    <option value={code}>{label}</option>
+  ))}
+</select>
+<script>
+for (const select of document.querySelectorAll<HTMLSelectElement>(
+  '[data-language-select]',
+)) {
+  select.value =
+    document.documentElement.dataset.lang ?? 'zh';
+  select.addEventListener('change', () =>
+    window.blogI18n.set(select.value),
+  );
+}
+</script>

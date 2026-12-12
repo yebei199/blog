@@ -1,0 +1,10 @@
+---
+import { dict, type Key } from '../i18n/dict';
+
+interface Props {
+  k: Key;
+}
+const { k } = Astro.props;
+---
+
+<span data-i18n={k}>{dict.zh[k]}</span>

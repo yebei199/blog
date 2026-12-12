@@ -1,0 +1,24 @@
+---
+import '../styles/prose.css';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../lib/posts';
+
+const page = await getPage('about');
+const { Content } = await render(page);
+---
+
+<Base title={page.data.title}>
+  <main class="mx-auto max-w-[68rem] px-6">
+    <article
+      class="max-w-[35rem] border-t border-ink pt-10 lg:ml-[4.4rem]"
+    >
+      <h1
+        class="mb-8 font-display text-[2rem] font-black text-ink"
+      >
+        {page.data.title}
+      </h1>
+      <div class="prose-cn"><Content /></div>
+    </article>
+  </main>
+</Base>

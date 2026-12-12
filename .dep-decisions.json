@@ -1,0 +1,8 @@
+{
+  "node:typescript": {
+    "version": "7.0.2",
+    "verdict": "decline",
+    "reason": "TS 7 没有编程 API，@astrojs/check 只接受 TS 5/6；等 7.1 的 API 和 astro check 支持再升",
+    "date": "2026-12-12"
+  }
+}

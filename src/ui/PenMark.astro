@@ -1,0 +1,29 @@
+---
+import { type MarkKind, penMark } from '../lib/brush';
+
+interface Props {
+  kind: MarkKind;
+  /** Same seed, same stroke: pass the post slug. */
+  seed: string;
+  length?: number;
+  size?: number;
+  class?: string;
+}
+const {
+  kind,
+  seed,
+  length = 240,
+  size = 6,
+  class: className,
+} = Astro.props;
+const mark = penMark(kind, length, seed, size);
+---
+
+<svg
+  class:list={['text-zhu pointer-events-none', className]}
+  viewBox={mark.viewBox}
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path d={mark.path} fill="currentColor" />
+</svg>

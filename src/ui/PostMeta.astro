@@ -1,0 +1,40 @@
+---
+import { isoDate } from '../lib/dates';
+import {
+  categoryOf,
+  categoryUrl,
+  type Post,
+} from '../lib/posts';
+import { readingStats } from '../lib/reading';
+import T from './T.astro';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const stats = readingStats(post.body ?? '');
+const category = categoryOf(post);
+---
+
+<!-- Separators are elements, not text, so no formatter can collapse the spacing around them. -->
+<p
+  class="flex flex-wrap gap-x-2 font-mono text-[0.75rem] tracking-wide text-ink-faint [&>i]:not-italic"
+  data-pagefind-ignore
+>
+  <a href={categoryUrl(category)} class="hover:text-ink"
+    >{category}</a
+  >
+  <i aria-hidden="true">·</i>
+  <time datetime={post.data.published.toISOString()}
+    >{isoDate(post.data.published)}</time
+  >
+  <i aria-hidden="true">·</i>
+  <span class="inline-flex gap-[0.3em]"
+    >{stats.units.toLocaleString('en')}
+    <T k="meta.chars" /></span
+  >
+  <i aria-hidden="true">·</i>
+  <span class="inline-flex gap-[0.3em]"
+    >{stats.minutes} <T k="meta.minutes" /></span
+  >
+</p>

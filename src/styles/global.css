@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Color tokens: a few named roles; everything else derives from them.
+   Neutrals carry a trace of blue-ink hue. 朱 (vermilion) is the reader's pen
+   and is used only for hand marks, never for chrome. */
+:root {
+  --paper: oklch(0.985 0.003 250);
+  --ink: oklch(0.23 0.02 258);
+  --ink-soft: oklch(0.47 0.016 258);
+  --ink-faint: oklch(0.62 0.012 258);
+  --rule: oklch(0.9 0.006 258);
+  --well: oklch(0.962 0.006 250);
+  --zhu: oklch(0.57 0.19 31);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: oklch(0.2 0.012 258);
+  --ink: oklch(0.9 0.008 85);
+  --ink-soft: oklch(0.7 0.01 258);
+  --ink-faint: oklch(0.56 0.012 258);
+  --rule: oklch(0.31 0.012 258);
+  --well: oklch(0.235 0.013 258);
+  --zhu: oklch(0.7 0.15 36);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-well: var(--well);
+  --color-zhu: var(--zhu);
+
+  /* One face per role, taken from the author's desktop fonts: display headlines (Allo, with
+	   MiSans for Chinese), reading text (Noto Serif CJK), code and numbers (Maple Mono), and
+	   the reader's hand (LXGW WenKai). */
+  --font-display: "Allo", "MiSans", system-ui, sans-serif;
+  --font-body:
+    "Noto Serif SC Variable", "Noto Serif CJK SC", serif;
+  --font-mono:
+    "Maple Mono", "MiSans", ui-monospace, monospace;
+  --font-hand:
+    "LXGW WenKai Screen", "Noto Serif SC Variable", serif;
+}
+
+@custom-variant dark (
+  &:where([data-theme="dark"], [data-theme="dark"] *)
+);
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
+  }
+}
+::selection {
+  background: color-mix(
+    in oklch,
+    var(--zhu) 22%,
+    transparent
+  );
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* Search hits: underlined in the reader's pen colour, not painted over. */
+.search-excerpt mark {
+  background: none;
+  color: var(--ink);
+  text-decoration: underline 2px var(--zhu);
+  text-underline-offset: 0.2em;
+}

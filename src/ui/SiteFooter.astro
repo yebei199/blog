@@ -1,0 +1,18 @@
+---
+import { site } from '../site';
+import T from './T.astro';
+---
+
+<footer
+  class="mx-auto mt-16 max-w-[68rem] border-t border-rule px-6 py-8 font-mono text-[0.72rem] leading-relaxed text-ink-faint"
+>
+  <p>
+    © {new Date().getFullYear()} {site.author} ·
+    <a href="/rss.xml" class="hover:text-ink">RSS</a>
+  </p>
+  <!-- The MiSans license requires naming it wherever it is embedded. -->
+  <p>
+    <T k="footer.fonts" />：Allo、MiSans、思源宋体（Noto
+    Serif CJK）、Maple Mono、霞鹜文楷
+  </p>
+</footer>

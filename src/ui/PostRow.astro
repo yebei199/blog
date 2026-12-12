@@ -1,0 +1,51 @@
+---
+import { monthDay } from '../lib/dates';
+import {
+  categoryOf,
+  categoryUrl,
+  type Post,
+  postUrl,
+} from '../lib/posts';
+
+interface Props {
+  post: Post;
+  showCategory: boolean;
+}
+const { post, showCategory } = Astro.props;
+const category = categoryOf(post);
+---
+
+<li
+  class:list={[
+    'grid grid-cols-[3.4rem_1fr] gap-x-5 py-4',
+    showCategory && 'md:grid-cols-[3.4rem_1fr_7rem]',
+  ]}
+>
+  <time
+    datetime={post.data.published.toISOString()}
+    class="pt-[0.3rem] font-mono text-[0.78rem] tabular-nums text-ink-faint"
+  >
+    {monthDay(post.data.published)}
+  </time>
+  <div>
+    <a
+      href={postUrl(post)}
+      class="font-display text-[1.08rem] leading-snug font-bold text-ink hover:underline hover:decoration-rule hover:underline-offset-4"
+    >
+      {post.data.title}
+    </a>
+    {post.data.description && (
+      <p class='mt-1 line-clamp-2 text-[0.9rem] leading-relaxed text-ink-soft'>
+        {post.data.description}
+      </p>
+    )}
+  </div>
+  {showCategory && (
+    <a
+      href={categoryUrl(category)}
+      class='hidden pt-[0.3rem] text-right font-display text-[0.75rem] font-bold text-ink-faint hover:text-ink md:block'
+    >
+      {category}
+    </a>
+  )}
+</li>

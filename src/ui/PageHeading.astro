@@ -1,0 +1,35 @@
+---
+import type { Key } from '../i18n/dict';
+import T from './T.astro';
+
+interface Props {
+  /** Small line above the title: what kind of list this is. */
+  eyebrow?: Key;
+  title: string;
+  count?: number;
+}
+const { eyebrow, title, count } = Astro.props;
+---
+
+<header
+  class="border-t border-ink pt-10 pb-8 md:grid md:grid-cols-[3.4rem_1fr] md:gap-x-5"
+>
+  <span></span>
+  <div>
+    {eyebrow && (
+      <p class='font-mono text-[0.75rem] tracking-wide text-ink-faint'>
+        <T k={eyebrow} />
+      </p>
+    )}
+    <h1
+      class="mt-2 font-display text-[2rem] leading-tight font-black text-ink"
+    >
+      {title}
+      {count !== undefined && (
+        <span class='ml-2 font-mono text-[1rem] font-normal text-ink-faint'>
+          {count}
+        </span>
+      )}
+    </h1>
+  </div>
+</header>

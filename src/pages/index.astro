@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts } from '../lib/posts';
+import FeaturedPost from '../ui/FeaturedPost.astro';
+import PostList from '../ui/PostList.astro';
+
+const [latest, ...rest] = await getPosts();
+---
+
+<Base>
+  <main class="mx-auto max-w-[68rem] px-6">
+    {latest && <FeaturedPost post={latest} />}
+    <PostList posts={rest} />
+  </main>
+</Base>

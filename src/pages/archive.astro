@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  categoryOf,
+  categoryUrl,
+  getPosts,
+  groupBy,
+} from '../lib/posts';
+import T from '../ui/T.astro';
+import TagCloud from '../ui/TagCloud.astro';
+
+const posts = await getPosts();
+const categories = groupBy(posts, (p) => [categoryOf(p)]);
+const tags = groupBy(posts, (p) => p.data.tags);
+// A tag that only one post carries does not connect anything yet, so it stays folded away.
+const sharedTags = tags.filter(
+  ([, list]) => list.length > 1,
+);
+const singleTags = tags.filter(
+  ([, list]) => list.length === 1,
+);
+---
+
+<Base title="归档">
+  <main class="mx-auto max-w-[68rem] px-6">
+    <section
+      class="border-t border-ink pt-10 pb-12 md:grid md:grid-cols-[3.4rem_1fr] md:gap-x-5"
+    >
+      <h1
+        class="font-mono text-[0.8rem] text-ink-faint md:pt-1"
+      >
+        <T k="archive.byCategory" />
+      </h1>
+      <ul
+        class="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {categories.map(([category, list]) => (
+          <li>
+            <a
+              href={categoryUrl(category)}
+              class='group flex items-baseline gap-3'
+            >
+              <span class='font-display text-[1.35rem] font-black text-ink group-hover:underline group-hover:decoration-rule group-hover:underline-offset-4'>
+                {category}
+              </span>
+              <span class='font-mono text-[0.8rem] tabular-nums text-ink-faint'>
+                {list.length}
+              </span>
+            </a>
+            <p class='mt-1 line-clamp-1 text-[0.85rem] text-ink-soft'>
+              {list[0].data.title}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section
+      class="border-t border-rule pt-8 md:grid md:grid-cols-[3.4rem_1fr] md:gap-x-5"
+    >
+      <h2
+        class="font-mono text-[0.8rem] text-ink-faint md:pt-1"
+      >
+        <T k="archive.byTag" />
+      </h2>
+      <div>
+        <TagCloud tags={sharedTags} />
+        <details class="mt-6">
+          <summary
+            class="cursor-pointer font-mono text-[0.75rem] text-ink-faint hover:text-ink"
+          >
+            <T k="archive.singleTags" /> ·
+            {singleTags.length}
+          </summary>
+          <div class="mt-4">
+            <TagCloud tags={singleTags} quiet />
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,28 @@
+---
+import { type Post, postUrl } from '../lib/posts';
+import T from './T.astro';
+
+interface Props {
+  direction: 'older' | 'newer';
+  post: Post;
+}
+const { direction, post } = Astro.props;
+---
+
+<a
+  href={postUrl(post)}
+  class:list={[
+    'group block',
+    direction === 'newer' && 'sm:col-start-2 sm:text-right',
+  ]}
+>
+  <span class="font-mono text-[0.72rem] text-ink-faint"
+    ><T
+      k={direction === 'older' ? 'post.prev' : 'post.next'}
+    /></span
+  >
+  <span
+    class="mt-1 block font-display text-[0.95rem] leading-snug font-bold text-ink-soft group-hover:text-ink"
+    >{post.data.title}</span
+  >
+</a>

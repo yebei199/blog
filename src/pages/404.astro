@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import T from '../ui/T.astro';
+---
+
+<Base title="404">
+  <main class="mx-auto max-w-[68rem] px-6">
+    <section
+      class="border-t border-ink pt-10 md:grid md:grid-cols-[3.4rem_1fr] md:gap-x-5"
+    >
+      <p
+        class="font-mono text-[0.8rem] text-ink-faint md:pt-3"
+      >
+        404
+      </p>
+      <div>
+        <h1
+          class="font-display text-[2rem] font-black text-ink"
+        >
+          <T k="notFound.title" />
+        </h1>
+        <p class="mt-4">
+          <a
+            href="/"
+            class="text-ink-soft underline decoration-rule underline-offset-4 hover:text-ink"
+            ><T k="notFound.back" /></a
+          >
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>

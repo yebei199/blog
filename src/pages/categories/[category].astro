@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  categoryOf,
+  getPosts,
+  groupBy,
+  type Post,
+} from '../../lib/posts';
+import PageHeading from '../../ui/PageHeading.astro';
+import PostList from '../../ui/PostList.astro';
+
+export async function getStaticPaths() {
+  return groupBy(await getPosts(), (p) => [
+    categoryOf(p),
+  ]).map(([category, posts]) => ({
+    params: { category },
+    props: { posts },
+  }));
+}
+const { category } = Astro.params;
+const { posts } = Astro.props as { posts: Post[] };
+---
+
+<Base title={category}>
+  <main class="mx-auto max-w-[68rem] px-6">
+    <PageHeading
+      eyebrow="archive.byCategory"
+      title={category}
+      count={posts.length}
+    />
+    <PostList posts={posts} showCategory={false} />
+  </main>
+</Base>

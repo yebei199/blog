@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/noto-serif-sc';
+import '@fontsource/maple-mono/400.css';
+import 'lxgw-wenkai-screen-webfont/lxgwwenkaigbscreen.css';
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { site } from '../site';
+import I18nRuntime from '../ui/I18nRuntime.astro';
+import SiteFooter from '../ui/SiteFooter.astro';
+import SiteHeader from '../ui/SiteHeader.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = site.description } =
+  Astro.props;
+const fullTitle = title
+  ? `${title} · ${site.title}`
+  : site.title;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8">
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    >
+    <title>{fullTitle}</title>
+    <meta name="description" content={description}>
+    <link
+      rel="canonical"
+      href={new URL(Astro.url.pathname, Astro.site)}
+    >
+    <link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    >
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={site.title}
+      href="/rss.xml"
+    >
+    <script is:inline>
+    // Before first paint, so a dark-mode reader never sees a light flash.
+    const saved = localStorage.getItem('theme');
+    const dark = saved
+      ? saved === 'dark'
+      : matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.dataset.theme = dark
+      ? 'dark'
+      : 'light';
+    </script>
+  </head>
+  <body class="min-h-dvh">
+    <SiteHeader />
+    <slot />
+    <SiteFooter />
+    <I18nRuntime />
+  </body>
+</html>
